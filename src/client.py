@@ -18,7 +18,7 @@ class DiscordWrapper(discord.Client):
 
     async def set_presence(self):
         # Create the 'Playing' activity
-        activity = discord.Game(name="Roblox")
+        activity = discord.Game(name="Minecraft")
         
         # Apply the activity and set status to 'online'
         await self.change_presence(status=discord.Status.online, activity=activity)

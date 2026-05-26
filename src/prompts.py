@@ -30,8 +30,22 @@ def get_system_prompt():
     now = datetime.datetime.now()
     current_time_str = now.strftime("%A, %B %d, %Y %I:%M %p")
 
-    prompt_path = os.path.join(os.path.dirname(__file__), "system_prompt.txt")
+    base_dir = os.path.dirname(__file__)
+
+    prompt_path = os.path.join(base_dir, "system_prompt.txt")
     with open(prompt_path, "r", encoding="utf-8") as f:
         prompt_template = f.read()
 
-    return prompt_template.replace("{current_time_str}", current_time_str)
+    context_path = os.path.join(base_dir, "context.txt")
+    try:
+        with open(context_path, "r", encoding="utf-8") as f:
+            context = f.read().strip()
+    except FileNotFoundError:
+        context = ""
+
+    prompt = prompt_template.replace("{current_time_str}", current_time_str)
+
+    if context:
+        prompt += f"\n\n# Friend Group Context\n{context}"
+
+    return prompt

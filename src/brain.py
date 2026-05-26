@@ -14,8 +14,8 @@ async def process_messages_and_reply(client):
     """
     start_event = time.perf_counter()
     
-    # Fetch the last 20 messages for context
-    raw_messages = await client.get_all_messages(config.CHANNEL_ID, limit=20)
+    # Fetch context messages
+    raw_messages = await client.get_all_messages(config.CHANNEL_ID, limit=config.MESSAGE_HISTORY_LIMIT)
     messages = parse_discord_messages(raw_messages)
     
     if messages:

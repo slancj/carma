@@ -30,3 +30,12 @@ TYPING_SPEED_RANGE = (0.04, 0.08)
 BURST_THINKING_RANGE = (0.2, 0.8)
 MAX_TYPING_DELAY = 4.0
 REACTION_JITTER_RANGE = (0.85, 1.15)
+
+# Random initial reply delay range in milliseconds.
+# When the LLM returns delay_ms=0, a random value in this range is used instead.
+# Simulates the time it takes Ayush to notice and start typing a reply.
+REPLY_DELAY_RANGE_MS = (5_000, 15_000)
+
+# How many past messages the bot retrieves for context
+MESSAGE_HISTORY_LIMIT = int(os.getenv('MESSAGE_HISTORY_LIMIT', '10'))
+

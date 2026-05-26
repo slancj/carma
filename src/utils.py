@@ -169,11 +169,15 @@ def parse_llm_response(raw_response: str, message_id: str = None) -> dict:
         reply_target = data.get("reply_id")
         if not reply_target and data.get("reply") is True:
             reply_target = message_id
-        
+
+        raw_delay = data.get("delay_ms", 0)
+        if not raw_delay:
+            raw_delay = random.randint(*config.REPLY_DELAY_RANGE_MS)
+
         return {
             "content": data.get("message", ""),
             "reply": str(reply_target) if reply_target else None,
-            "delay_ms": data.get("delay_ms", 0),
+            "delay_ms": raw_delay,
             "gif_query": data.get("gif_query"),
             "reaction": data.get("reaction")
         }
