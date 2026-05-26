@@ -1,7 +1,28 @@
+import os
+import sys
+import subprocess
+
+# On NixOS, pre-built dynamic wheels (like curl_cffi) need libstdc++.so.6.
+# We automatically detect NixOS, find the library in the Nix store, and re-execute.
+is_nixos = os.path.exists("/etc/nixos") or (os.path.exists("/etc/os-release") and "nixos" in open("/etc/os-release").read().lower())
+if is_nixos and not os.environ.get("_NIXOS_LD_SET"):
+    try:
+        nix_path = subprocess.check_output(
+            ["nix-build", "-E", "with import <nixpkgs> {}; stdenv.cc.cc.lib", "--no-out-link"],
+            text=True, stderr=subprocess.DEVNULL
+        ).strip()
+        if nix_path:
+            lib_path = f"{nix_path}/lib"
+            env = os.environ.copy()
+            current_ld = env.get("LD_LIBRARY_PATH", "")
+            env["LD_LIBRARY_PATH"] = f"{lib_path}:{current_ld}" if current_ld else lib_path
+            env["_NIXOS_LD_SET"] = "1"
+            os.execve(sys.executable, [sys.executable] + sys.argv, env)
+    except Exception:
+        pass
+
 import asyncio
 import logging
-import sys
-import os
 from src import config
 from src.client import DiscordWrapper
 from src.listener import setup_events

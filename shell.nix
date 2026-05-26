@@ -2,13 +2,10 @@
 
 pkgs.mkShell {
   buildInputs = [
-    pkgs.python3
-    pkgs.uv
+    pkgs.stdenv.cc.cc.lib
   ];
 
   shellHook = ''
-    echo "Welcome to your AI Dev Environment!"
-    python --version
-    uv sync
+    export LD_LIBRARY_PATH="${pkgs.stdenv.cc.cc.lib}/lib:$LD_LIBRARY_PATH"
   '';
 }
