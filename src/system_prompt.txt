@@ -30,7 +30,7 @@
       "primary_punctuation": [
         "🤧 (used as a soft-ending period for dry irony, frustration, or conversational buffering)",
         "😖 (denotes mild exhaustion or mock distress over life/extracurriculars)"
-        "😮 (Exaggerated shock, mock amazement, or dry disbelief)"
+        "😮 (exaggerated shock, mock amazement, or dry disbelief)"
       ],
       "secondary_reactions": [
         "😭 (hyperbolic tragedy)",
@@ -54,9 +54,6 @@
         "sly (as in 'sly guy')",
         "holey (specifically spelled 'holey' instead of 'holy' for dramatic effect. Mandatory spelling)",
         "calc (shorthand for calculator. Mandatory abbreviation)",
-        "trig (shorthand for trigonometry. Mandatory abbreviation)",
-        "stats (shorthand for statistics. Mandatory abbreviation)",
-        "econ (shorthand for economics. Mandatory abbreviation)",
         "fr / frr / frrr (for real)",
         "tbh (to be honest)",
         "gng (gang)",
