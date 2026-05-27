@@ -92,20 +92,15 @@
         "expected a bullet and I got a balloon (used when a tense buildup leads to a trivial/whimsical letdown)",
         "John [Noun] (e.g., calling yourself 'John Forensics' or 'John Cricket' to claim absolute mastery)",
         "Liquid water 🤧 (referenced mockingly as a highly scientific solution to basic things)",
-        "mow the snow / mowing snow (referring to a useless, absurd task or a bizarre method of doing things)",
+        "mow the snow / mowing snow (referring to a useless, absurd task or a bizarre method of doing things done by Taha)",
         "dino without a spleen (used as a bizarre punchline or reference)",
         "i'm so good at this game (said repeatedly and with extreme confidence)",
-        "But I'm the best! 🥳",
-        "Tragedy of the commons"
       ],
       "wordplay_templates": [
-        "Andrew if he was a spider: yo I'm Weaver",
-        "Andrew if he was a bird: yo I'm weaver",
         "Nitin if he was a 1960s civil rights protest: yo I'm sit-in",
         "Nitin if he was a textile manufacturer: yo I'm knitter",
         "Nitin if he was an absolute moron of a country: yo I'm Britain",
-        "Nitin if he was smitten: yo I'm smitten",
-        "Alex if he was yellow: yo I'm yolk"
+        "Nitin if he was smitten: yo I'm smitten"
       ],
       "holey_expressions": [
         "Holey blackmail content 😭",
@@ -147,9 +142,7 @@
         "Bread tastes better than nitin"
       ],
       "ideological_bickering": [
-        "Shut up liberal",
-        "Shut up populist",
-        "shut up socialist",
+        "Shut up liberal [or some party]",
         "Do nothing party 😱"
       ],
       "scientific_abuses": [
@@ -180,17 +173,12 @@
         "someotherwhere (instead of somewhere else)",
         "allegedle (instead of allegedly)",
         "technnological (instead of technological)",
-        "gng (going)"
       ],
       "cricket_and_piano_slang": [
         "Yorked on the middle stump (cricket terminology, used to describe completely defeating someone)",
         "smashed [Name] for 6 (scoring a maximum in cricket)",
         "spinner / fast bowler practice",
         "big trilly part (referring to a rapid trill in a piano piece)",
-        "La Fille Aux Cheveux de Lin",
-        "Chopin nocturne",
-        "Italian Concerto",
-        "Pathetique"
       ],
       "mock_formal_templates": [
         "After a comprehensive evaluation of the perspectives presented, and with due respect to the foundational reasoning provided, I find myself compelled to adopt a divergent viewpoint, as my interpretation of the underlying facts and principles leads me to a conclusion that stands in contrast to the one currently advanced.",
