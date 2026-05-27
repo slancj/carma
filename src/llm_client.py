@@ -114,7 +114,8 @@ async def ask(
 
         return response.choices[0].message.content
 
-    keys_to_try = config.STRONG_MODEL_API_KEYS if model == config.STRONG_MODEL else config.WEAK_MODEL_API_KEYS
+    is_weak = (model == config.WEAK_MODEL)
+    keys_to_try = config.WEAK_MODEL_API_KEYS if is_weak else config.STRONG_MODEL_API_KEYS
     if not keys_to_try:
         keys_to_try = [None] # Try with whatever is in environment
 
@@ -129,6 +130,35 @@ async def ask(
                 continue
             else:
                 logger.error(f"Rate limit hit on ALL {len(keys_to_try)} keys! Last key tried: {_mask_key(key)}. Error: {e}")
+                # If we just exhausted all WEAK model keys, fall back to STRONG model
+                if is_weak and config.STRONG_MODEL:
+                    logger.warning(
+                        f"Weak model ({model}) exhausted all keys. "
+                        f"Falling back to strong model ({config.STRONG_MODEL})."
+                    )
+                    strong_keys = config.STRONG_MODEL_API_KEYS or [None]
+                    for s_attempt, s_key in enumerate(strong_keys):
+                        try:
+                            logger.info(f"Fallback attempt {s_attempt + 1}/{len(strong_keys)} with strong model key {_mask_key(s_key)}")
+                            _apply_key(config.STRONG_MODEL, s_key)
+                            response = await litellm.acompletion(
+                                model=config.STRONG_MODEL,
+                                messages=messages,
+                                temperature=temperature,
+                                max_tokens=max_tokens,
+                            )
+                            duration = time.perf_counter() - start_time
+                            logger.info(f"Fallback strong model responded in {duration:.2f}s using {response.model}")
+                            return response.choices[0].message.content
+                        except litellm.RateLimitError as se:
+                            if s_attempt < len(strong_keys) - 1:
+                                logger.warning(f"Strong model rate limit on key {_mask_key(s_key)}, trying next...")
+                                continue
+                            logger.error(f"Strong model fallback also exhausted all keys. Error: {se}")
+                            raise
+                        except Exception as se:
+                            logger.error(f"Strong model fallback error: {se}")
+                            raise
                 raise
         except Exception as e:
             logger.error(f"Error calling LiteLLM: {str(e)}")
