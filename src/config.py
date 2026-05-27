@@ -34,7 +34,17 @@ REACTION_JITTER_RANGE = (0.85, 1.15)
 # Random initial reply delay range in milliseconds.
 # When the LLM returns delay_ms=0, a random value in this range is used instead.
 # Simulates the time it takes Ayush to notice and start typing a reply.
-REPLY_DELAY_RANGE_MS = (5_000, 15_000)
+REPLY_DELAY_RANGE_MS = (2_000, 8_000)
+
+# Delay before sending a GIF after text bursts (seconds).
+GIF_SEND_DELAY_RANGE = (1.0, 2.0)
+
+# Delay after bot comes online before doing the startup channel check (seconds).
+STARTUP_CHECK_DELAY_RANGE = (3.0, 8.0)
+
+# Delay after receiving a new message before processing it (seconds).
+# Simulates the time it takes Ayush to notice a message and open Discord.
+MESSAGE_PROCESSING_DELAY_RANGE = (8.0, 16.0)
 
 # How many past messages the bot retrieves for context
 MESSAGE_HISTORY_LIMIT = int(os.getenv('MESSAGE_HISTORY_LIMIT', '10'))

@@ -135,7 +135,7 @@ class DiscordWrapper(discord.Client):
         # 3. Send GIF if provided
         if gif_url:
             # Small human delay before sending the GIF
-            await asyncio.sleep(random.uniform(1.0, 2.0))
+            await asyncio.sleep(random.uniform(*config.GIF_SEND_DELAY_RANGE))
             
             # If we haven't sent any text, this GIF might need to be the reply
             if not bursts and reply_to_message_id:

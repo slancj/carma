@@ -19,7 +19,7 @@ def setup_events(client):
         logger.info(f"Bot logged in as {client.user}. Listening for messages in channel {config.CHANNEL_ID}...")
 
         # Startup check: act as if we just noticed the channel after coming online
-        delay = random.uniform(3.0, 8.0)
+        delay = random.uniform(*config.STARTUP_CHECK_DELAY_RANGE)
         logger.info(f"Doing startup check in {delay:.1f}s...")
         await asyncio.sleep(delay)
 
@@ -45,7 +45,7 @@ def setup_events(client):
             return
 
         # 4. Eagerly process any images in this message (runs alongside the delay)
-        delay = random.uniform(3.0, 7.0)
+        delay = random.uniform(*config.MESSAGE_PROCESSING_DELAY_RANGE)
         logger.info(f"Message received from {message.author.name}. Waiting {delay:.1f}s before processing...")
 
         await asyncio.gather(
