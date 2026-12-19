@@ -9,7 +9,7 @@ if is_nixos and not os.environ.get("_NIXOS_LD_SET"):
     try:
         nix_path = subprocess.check_output(
             ["nix-build", "-E", "with import <nixpkgs> {}; stdenv.cc.cc.lib", "--no-out-link"],
-            text=True, stderr=subprocess.DEVNULL
+            text=True, stderr=subprocess.DEVNULL, timeout=10
         ).strip()
         if nix_path:
             lib_path = f"{nix_path}/lib"

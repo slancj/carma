@@ -36,16 +36,6 @@ def get_system_prompt():
     with open(prompt_path, "r", encoding="utf-8") as f:
         prompt_template = f.read()
 
-    context_path = os.path.join(base_dir, "context.txt")
-    try:
-        with open(context_path, "r", encoding="utf-8") as f:
-            context = f.read().strip()
-    except FileNotFoundError:
-        context = ""
-
     prompt = prompt_template.replace("{current_time_str}", current_time_str)
-
-    if context:
-        prompt += f"\n\n# Friend Group Context\n{context}"
 
     return prompt

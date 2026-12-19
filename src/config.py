@@ -47,5 +47,5 @@ STARTUP_CHECK_DELAY_RANGE = (3.0, 8.0)
 MESSAGE_PROCESSING_DELAY_RANGE = (8.0, 16.0)
 
 # How many past messages the bot retrieves for context
-MESSAGE_HISTORY_LIMIT = int(os.getenv('MESSAGE_HISTORY_LIMIT', '10'))
+MESSAGE_HISTORY_LIMIT = int(os.getenv('MESSAGE_HISTORY_LIMIT', '15'))
 
